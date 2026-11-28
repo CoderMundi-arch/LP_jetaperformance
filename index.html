@@ -45,7 +45,7 @@
     /* Configuração comercial do site. Preencha antes de publicar. */
     window.JETA = {
       whatsapp: '',      /* número com DDI + DDD, só dígitos. Ex.: 5511999999999 */
-      formEndpoint: ''   /* próxima etapa: URL do Web App (Google Apps Script) que grava o lead na planilha do Google Sheets */
+      formEndpoint: 'https://script.google.com/macros/s/AKfycbzUqit9Snk0gnA7rrELpGfKL4nEHSI2_WUhXTkyJuuZdzF4s55NkjcK-9l3CcOCrZhZbA/exec'   /* Apps Script → planilha Forms Jeta Performance (aba Página1) */
     };
     document.documentElement.classList.add('js');
     /* esconde os elementos animados até o GSAP assumir; se a CDN falhar, mostra tudo em 3 s */
@@ -552,7 +552,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=2.2.0" defer></script>
+  <script src="js/main.js?v=2.3.0" defer></script>
   <script src="js/carousel.js?v=1.0.0" defer></script>
   <script src="js/animations.js?v=2.3.0" defer></script>
 </body>

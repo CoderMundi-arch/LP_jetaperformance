@@ -296,6 +296,16 @@
   /* ---------- Envio ----------
      Próxima etapa: integração com Google Sheets. Basta preencher window.JETA.formEndpoint
      (ex.: URL de um Web App do Google Apps Script) que o lead é enviado por POST. */
+  (function guardarUtms() {
+    try {
+      var q = new URLSearchParams(location.search), found = {}, any = false;
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (q.get(k)) { found[k] = q.get(k); any = true; }
+      });
+      if (any) sessionStorage.setItem('jeta_utm', JSON.stringify(found));
+    } catch (err) {}
+  })();
+
   function sendLead(lead) {
     if (!CONFIG.formEndpoint) {
       // prévia: ainda sem destino. Mostra o lead no console para conferência.
@@ -329,6 +339,10 @@
       pagina: location.href,
       data: new Date().toISOString()
     };
+    // UTMs da campanha (guardadas na chegada, mesmo que o visitante navegue pela página)
+    var utms = {};
+    try { utms = JSON.parse(sessionStorage.getItem('jeta_utm') || '{}'); } catch (err) {}
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { lead[k] = utms[k] || ''; });
 
     submitBtn.classList.add('is-loading');
     submitLabel.textContent = 'Enviando...';
