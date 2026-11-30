@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Obrigado | JETA Performance</title>
+<link rel="icon" href="assets/icons/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#2b180e 0%,#0a0a0a 60%);color:#f4f0ea;font-family:Manrope,system-ui,sans-serif;padding:24px}main{width:min(100%,720px);text-align:center;padding:clamp(28px,6vw,72px);border:1px solid #ffffff20;background:#151515;border-radius:32px}img{object-fit:contain}.mark{display:grid;place-items:center;margin:36px auto 24px;width:72px;height:72px;border-radius:50%;background:#f2672226;color:#ff8a3d;font-size:36px}h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(36px,7vw,64px);line-height:1.05;letter-spacing:-.04em;margin:0 0 20px}p{color:#bcb5ad;line-height:1.7;margin:0 auto 32px;max-width:460px}a{display:inline-block;background:#f26722;color:#140800;border-radius:12px;padding:16px 24px;font-weight:700;text-decoration:none}a:hover{background:#ff8a3d}a:focus-visible{outline:3px solid white;outline-offset:5px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#ff8a3d;margin-bottom:16px}footer{margin-top:32px;color:#9d978f;font-size:12px}
+</style>
+<script>
+(function(){
+  var h=location.hostname;
+  if(h!=='jetaperformance.com.br' && h!=='www.jetaperformance.com.br') return;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','1724138421886764');
+  fbq('track','PageView');
+  // Só uma conversão por envio aceito, nunca por acesso direto ou atualização.
+  try {
+    var raw=sessionStorage.getItem('jeta_pending_lead');
+    if(!raw) return;
+    var lead=JSON.parse(raw);
+    sessionStorage.removeItem('jeta_pending_lead');
+    if(!lead.id || Date.now()-lead.time>300000 || Date.now()<lead.time) return;
+    fbq('track','Lead',{}, {eventID:lead.id});
+  } catch(err) {}
+})();
+</script>
+</head>
+<body>
+<main>
+<img src="assets/images/logo-jp-sm.webp" width="76" height="60" alt="JETA Performance">
+<div class="mark" aria-hidden="true">✓</div>
+<div class="eyebrow">Diagnóstico gratuito</div>
+<h1>Obrigado pelo seu interesse!</h1>
+<p>Se você acabou de enviar seus dados, nossa equipe entrará em contato pelo telefone informado para conversar sobre o crescimento da sua empresa e os próximos passos do diagnóstico gratuito.</p>
+<a href="./">Voltar para o site</a>
+<footer>JETA Performance · Todos os direitos reservados.</footer>
+</main>
+</body>
+</html>

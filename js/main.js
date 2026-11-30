@@ -307,20 +307,18 @@
   })();
 
   function sendLead(lead) {
-    if (!CONFIG.formEndpoint) {
-      // prévia: ainda sem destino. Mostra o lead no console para conferência.
-      if (window.console) console.info('[JETA] Lead (sem envio, integração pendente):', lead);
-      return new Promise(function (resolve) { setTimeout(resolve, 700); });
-    }
+    if (!CONFIG.formEndpoint) return Promise.reject(new Error('Endpoint não configurado'));
     return fetch(CONFIG.formEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(lead)
-    }).then(function (r) { if (!r.ok && r.type !== 'opaque') throw new Error('HTTP ' + r.status); });
+    }).then(function (r) { if (!r.ok || r.type === 'opaque') throw new Error('HTTP ' + r.status); });
   }
 
+  var submitting = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (submitting) return;
     setStatus('');
     if (!validate()) {
       submitBtn.classList.remove('is-shake');
@@ -344,18 +342,19 @@
     try { utms = JSON.parse(sessionStorage.getItem('jeta_utm') || '{}'); } catch (err) {}
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { lead[k] = utms[k] || ''; });
 
+    submitting = true;
+    submitBtn.disabled = true;
     submitBtn.classList.add('is-loading');
     submitLabel.textContent = 'Enviando...';
 
     sendLead(lead).then(function () {
-      track('generate_lead', { faturamento: lead.faturamento });
-      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Diagnóstico gratuito', faturamento: lead.faturamento });
-      $('[data-success-name]', success).textContent = lead.nome.split(' ')[0];
-      $('[data-success-phone]', success).textContent = lead.telefone;
-      form.hidden = true;
-      success.hidden = false;
-      success.focus({ preventScroll: true });
+      // A conversão Meta pertence exclusivamente à página de obrigado.
+      var token = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      try { sessionStorage.setItem('jeta_pending_lead', JSON.stringify({ id: token, time: Date.now() })); } catch (err) {}
+      location.replace('obrigado.html');
     }).catch(function () {
+      submitting = false;
+      submitBtn.disabled = false;
       setStatus('Não conseguimos enviar agora. Tente de novo em instantes.', 'warn');
     }).then(function () {
       submitBtn.classList.remove('is-loading');
