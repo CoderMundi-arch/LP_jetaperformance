@@ -254,22 +254,25 @@
     var cards = $$('[data-stack]');
     var stackEl = document.querySelector('.stack');
     if (stackEl && cards.length) {
-      stackEl.style.position = 'relative';
-      var markers = cards.map(function () {
-        var m = document.createElement('span');
-        m.setAttribute('aria-hidden', 'true');
-        m.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;';
-        stackEl.appendChild(m);
-        return m;
-      });
-      var placeMarkers = function () {
-        var gap = parseFloat(getComputedStyle(stackEl).rowGap) || 0;
-        var y = 0;
-        cards.forEach(function (c, i) { markers[i].style.top = y + 'px'; y += c.offsetHeight + gap; });
-      };
-      placeMarkers();
-      ScrollTrigger.addEventListener('refreshInit', placeMarkers);
+      // Os marcadores só existem no layout empilhado desktop.
+      // No carrossel mobile, suas posições verticais criavam overflow artificial.
       mm.add('(min-width: 768px)', function () {
+        var previousPosition = stackEl.style.position;
+        stackEl.style.position = 'relative';
+        var markers = cards.map(function () {
+          var m = document.createElement('span');
+          m.setAttribute('aria-hidden', 'true');
+          m.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;';
+          stackEl.appendChild(m);
+          return m;
+        });
+        var placeMarkers = function () {
+          var gap = parseFloat(getComputedStyle(stackEl).rowGap) || 0;
+          var y = 0;
+          cards.forEach(function (c, i) { markers[i].style.top = y + 'px'; y += c.offsetHeight + gap; });
+        };
+        placeMarkers();
+        ScrollTrigger.addEventListener('refreshInit', placeMarkers);
         cards.forEach(function (card, i) {
           if (!cards[i + 1]) return;
           gsap.to(card, {
@@ -277,6 +280,11 @@
             scrollTrigger: { trigger: markers[i + 1], start: 'top 70%', end: 'top 15%', scrub: true }
           });
         });
+        return function () {
+          ScrollTrigger.removeEventListener('refreshInit', placeMarkers);
+          markers.forEach(function (m) { m.remove(); });
+          stackEl.style.position = previousPosition;
+        };
       });
     }
     gsap.from('.cal span', {

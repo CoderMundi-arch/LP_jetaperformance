@@ -165,8 +165,9 @@
   [data-carousel]::-webkit-scrollbar { display: none; }
   [data-carousel] > * { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
 
-  .stack { align-items: stretch; }
-  .stack__card { position: relative; top: auto; align-content: start; }
+  /* Serviços: apenas o eixo horizontal do trilho pode rolar. */
+  .services .stack[data-carousel] { align-items: stretch; overflow-y: hidden; height: auto; max-height: none; touch-action: pan-x pan-y pinch-zoom; overscroll-behavior-y: auto; }
+  .stack__card { position: relative; top: auto; align-content: start; height: auto; max-height: none; overflow: clip; }
 
   .shift__table { border-top: 0; }
   .shift__col, .shift__col:first-child, .shift__col + .shift__col {
