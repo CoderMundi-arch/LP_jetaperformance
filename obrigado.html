@@ -2,6 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager (só no domínio publicado, para a prévia não gerar conversões falsas) -->
+<script>
+(function(){
+  var h=location.hostname;
+  if(h!=='jetaperformance.com.br' && h!=='www.jetaperformance.com.br') return;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KN7VLM6C');
+})();
+</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#0a0a0a">
@@ -70,11 +83,16 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
     sessionStorage.removeItem('jeta_pending_lead');
     if(!lead.id || Date.now()-lead.time>300000 || Date.now()<lead.time) return;
     fbq('track','Lead',{}, {eventID:lead.id});
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_id:lead.id,form_name:'Site - Diagnóstico gratuito'});
   } catch(err) {}
 })();
 </script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KN7VLM6C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="wrap">
   <a class="brand" href="./" aria-label="JETA Performance — início"><img src="assets/images/logo-jp-sm.webp" width="72" height="56" alt="JETA Performance"></a>
   <span class="label">Diagnóstico gratuito</span>
